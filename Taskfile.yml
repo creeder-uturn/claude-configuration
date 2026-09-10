@@ -78,7 +78,11 @@ tasks:
             ))}" "$HOME/.claude.json" > "$REPO_DIR/mcp-servers.json"
 
         jq --arg home "$HOME" '{
-              hooks: (.hooks // {}),
+              hooks: (.hooks // {}
+                      | map_values([ .[]
+                          | .hooks |= map(select(.command | test("/\\.config/iterm2/") | not))
+                          | select(.hooks | length > 0) ])
+                      | with_entries(select(.value | length > 0))),
               statusLine: (.statusLine // {} | .command |= gsub($home; "~")),
               attribution: (.attribution // {}),
               awsAuthRefresh: (.awsAuthRefresh // ""),

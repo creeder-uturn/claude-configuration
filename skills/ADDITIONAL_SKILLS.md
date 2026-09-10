@@ -84,14 +84,23 @@ Some enabled plugins also ship an agent, a hook, an MCP server, or an LSP
 server, so they don't behave like a plain global skill and aren't part of
 the install/sync flow above. Listed here for reference, not for setup:
 
-| Plugin | Provides |
-|---|---|
-| `aws-core` | Skills for AWS development, plus a hook and an MCP server |
-| `code-simplifier` | An agent that simplifies and refines code |
-| `gopls-lsp` | Go language server (LSP) |
+| Plugin | Marketplace | Provides |
+|---|---|---|
+| `aws-core` | `claude-plugins-official` | Skills for AWS development, plus a hook and an MCP server |
+| `code-simplifier` | `claude-plugins-official` | An agent that simplifies and refines code |
+| `gopls-lsp` | `claude-plugins-official` | Go language server (LSP) |
+| `codex` | `openai-codex` | Delegate tasks to / run code review with OpenAI Codex; skills, an agent, and session hooks |
 
 Install with `claude plugin install <name>`; check `claude plugin details
 <name>@<marketplace>` for the full component breakdown first.
+
+The `claude-plugins-official` marketplace is registered by default. `codex`
+needs its marketplace added once first:
+
+```
+claude plugin marketplace add openai/codex-plugin-cc
+claude plugin install codex@openai-codex
+```
 
 ## Adding a new entry to this file
 

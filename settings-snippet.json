@@ -23,7 +23,7 @@
   "awsAuthRefresh": "aws sso login --profile innovation",
   "env": {
     "AWS_PROFILE": "innovation",
-    "CLAUDE_CODE_USE_BEDROCK": "1",
-    "AWS_REGION": "us-east-1"
+    "AWS_REGION": "us-east-1",
+    "CLAUDE_CODE_USE_BEDROCK": "0"
   }
 }
