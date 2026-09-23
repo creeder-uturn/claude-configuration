@@ -8,7 +8,7 @@ tasks:
       - task --list
 
   install:
-    desc: Symlink CLAUDE.md, rules, hooks, agents, commands, and bin scripts from this repo into ~/.claude and ~/bin (backs up existing files first)
+    desc: Symlink CLAUDE.md, rules, hooks, agents, commands, skills, and bin scripts from this repo into ~/.claude and ~/bin (backs up existing files first)
     cmds:
       - |
         set -euo pipefail
@@ -42,6 +42,7 @@ tasks:
         link "$REPO_DIR/statusline-command.sh" "$CLAUDE_DIR/statusline-command.sh"
         link "$REPO_DIR/agents" "$CLAUDE_DIR/agents"
         link "$REPO_DIR/commands" "$CLAUDE_DIR/commands"
+        link "$REPO_DIR/skills/documentation-writing" "$CLAUDE_DIR/skills/documentation-writing"
         link "$REPO_DIR/bin/claude-mode.sh" "$HOME/bin/claude-mode"
 
         cat <<MSG
