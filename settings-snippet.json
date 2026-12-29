@@ -20,6 +20,11 @@
     "pr": "",
     "sessionUrl": false
   },
+  "permissions": {
+    "deny": [
+      "mcp__plugin_aws-core_aws-mcp__aws___run_script"
+    ]
+  },
   "awsAuthRefresh": "aws sso login --profile innovation",
   "env": {
     "AWS_PROFILE": "innovation",

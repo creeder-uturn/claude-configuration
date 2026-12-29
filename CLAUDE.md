@@ -66,6 +66,10 @@ essentials:
 
 - TF and AWS commands must set an `AWS_PROFILE` (or `--profile`). If unsure which profile, ask the user and pause.
 
+### AWS:
+
+- Use the AWS CLI with a named profile for AWS account work. Use the AWS MCP only for documentation.
+
 ### Taskfile conventions:
 
 Authoring conventions (`default` task, `desc`, shared vocabulary, `deps:`
