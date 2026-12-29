@@ -60,7 +60,7 @@ repo shouldn't own outright, or are installed by tooling outside this repo:
 
 1. **Settings merge**: merge the `hooks`, `statusLine`, `attribution`,
    `permissions`, `awsAuthRefresh`, and `env` keys from `settings-snippet.json` into your
-   `~/.claude/settings.json`. Change `env.AWS_PROFILE` (and
+   `~/.claude/settings.json`. Change `BEDROCK_PROFILE` in `bin/claude-mode.sh` (and
    `awsAuthRefresh`) to your own AWS SSO profile.
 2. **MCP servers**: add the servers from `mcp-servers.json`, e.g.
    `claude mcp add-json ref-context '<block>' -s user`. Fill in your own
@@ -72,8 +72,9 @@ repo shouldn't own outright, or are installed by tooling outside this repo:
 ## Switching between Bedrock and subscription
 
 `claude-mode` flips `~/.claude/settings.json` between AWS Bedrock and a
-Claude subscription: the `env.CLAUDE_CODE_USE_BEDROCK` flag and the
-`model` field are the only two keys that matter, so that's all it touches.
+Claude subscription. It sets the `env.CLAUDE_CODE_USE_BEDROCK` flag and the
+`model` field, and sets `env.AWS_PROFILE` for Bedrock or removes it for the
+subscription. It touches nothing else.
 
 ```
 claude-mode           # interactive arrow-key picker (needs fzf)

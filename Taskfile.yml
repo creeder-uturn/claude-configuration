@@ -52,8 +52,8 @@ tasks:
 
         1. Settings merge -- merge settings-snippet.json's "hooks",
            "statusLine", "attribution", "permissions", "awsAuthRefresh", and "env" keys
-           into $CLAUDE_DIR/settings.json. Adjust "env.AWS_PROFILE" to your
-           own AWS SSO profile.
+           into $CLAUDE_DIR/settings.json. Adjust the profile in "awsAuthRefresh"
+           and bin/claude-mode.sh to your own AWS SSO profile.
         2. MCP servers -- merge mcp-servers.json's servers into your MCP
            config, e.g.:
              claude mcp add-json ref-context '<block>' -s user

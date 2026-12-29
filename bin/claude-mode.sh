@@ -2,15 +2,16 @@
 set -euo pipefail
 
 SETTINGS="$HOME/.claude/settings.json"
-BEDROCK_MODEL="us.anthropic.claude-sonnet-5"
-SUBSCRIPTION_MODEL="claude-sonnet-5"
+BEDROCK_MODEL="us.anthropic.claude-sonnet-5-6"
+SUBSCRIPTION_MODEL="sonnet"
+BEDROCK_PROFILE="innovation"
 
 usage() {
   cat >&2 <<EOF
 Usage: claude-mode [bedrock|sub|status]
 
-  bedrock   switch to AWS Bedrock (env.CLAUDE_CODE_USE_BEDROCK=1)
-  sub       switch to Claude subscription (env.CLAUDE_CODE_USE_BEDROCK=0)
+  bedrock   switch to AWS Bedrock (env.CLAUDE_CODE_USE_BEDROCK=1, sets env.AWS_PROFILE)
+  sub       switch to Claude subscription (env.CLAUDE_CODE_USE_BEDROCK=0, removes env.AWS_PROFILE)
   status    show current mode
   (no arg)  interactive picker (arrow keys + enter)
 EOF
@@ -34,8 +35,9 @@ set_mode() {
   fi
 
   tmp=$(mktemp "${SETTINGS}.XXXXXX")
-  jq --arg ub "$use_bedrock" --arg model "$model" \
-    '.env.CLAUDE_CODE_USE_BEDROCK = $ub | .model = $model' \
+  jq --arg ub "$use_bedrock" --arg model "$model" --arg profile "$BEDROCK_PROFILE" \
+    '.env.CLAUDE_CODE_USE_BEDROCK = $ub | .model = $model
+     | if $ub == "1" then .env.AWS_PROFILE = $profile else del(.env.AWS_PROFILE) end' \
     "$SETTINGS" > "$tmp"
   mv "$tmp" "$SETTINGS"
 
